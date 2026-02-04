@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .heart {
+            color: #ff6b8b;
+            font-size: 60px;
+            margin-bottom: 20px;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        h1 {
+            color: #ff6b8b;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+        }
+        
+        p {
+            font-size: 1.2em;
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        
+        .name {
+            color: #ff6b8b;
+            font-weight: bold;
+        }
+        
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            font-weight: bold;
+        }
+        
+        .yes-btn {
+            background-color: #ff6b8b;
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 107, 139, 0.4);
+        }
+        
+        .no-btn {
+            background-color: #f1f1f1;
+            color: #333;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .yes-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 107, 139, 0.6);
+        }
+        
+        .no-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .celebration {
+            padding: 30px;
+        }
+        
+        .celebration h2 {
+            color: #ff6b8b;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        
+        .celebration p {
+            font-size: 1.3em;
+            margin-bottom: 20px;
+        }
+        
+        .hearts-container {
+            font-size: 40px;
+            margin-top: 20px;
+            animation: float 3s infinite ease-in-out;
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .footer {
+            margin-top: 40px;
+            color: #777;
+            font-size: 0.9em;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .buttons {
+                gap: 15px;
+            }
+            
+            .btn {
+                padding: 12px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="question-page">
+            <div class="heart">❤️</div>
+            <h1>My Wonderful <span class="name" id="girlfriend-name">[Her Name]</span>,</h1>
+            <p>
+                You've been an amazing lover to me more times than not and from the last 8 months we've spent together, aswell as the previous 3 years of us talking, I wouldn't have asked for it to be anyone else, but to end it all off 
+                
+            </p>
+            <p>
+                There's one important question I'd like to ask you...
+            </p>
+            <h2>Will you be my Valentine?</h2>
+            
+            <div class="buttons">
+                <button class="btn yes-btn" id="yesBtn">YES! Absolutely!</button>
+                <button class="btn no-btn" id="noBtn">Maybe...</button>
+            </div>
+            
+            <div class="footer">
+                Made with ❤️ for the most amazing person
+            </div>
+        </div>
+        
+        <div id="celebration-page" class="hidden celebration">
+            <div class="heart">💝</div>
+            <h2>She said yessss🥳! </h2>
+            <p>
+                You didn't have a choice i already bought ur stuff🥰🥰 
+                In all seriousness though i really really love you, and this is just the first to the many more, and better valentine's days to come our way
+            </p>
+            <p>
+                Oh and also your hint for what's in the box is hello kitty
+            </p>
+            <div class="hearts-container">
+                ❤️ 💖 💕 💗 💓 💞
+            </div>
+            <p style="margin-top: 30px;">
+                I want all of you, forever. You and me, everyday<br>
+                <span style="font-size: 1.5em;">💕 If you're a bird, I'm a bird 💕</span>
+            </p>
+            <div class="footer">
+                (Let's see if you recognize those)
+            </div>
+        </div>
+    </div>
+
+    <script>
+        
+        document.getElementById('girlfriend-name').textContent = "Malia"; 
+        
+        // Get the buttons
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const questionPage = document.getElementById('question-page');
+        const celebrationPage = document.getElementById('celebration-page');
+        
+        // Yes button click - show celebration
+        yesBtn.addEventListener('click', function() {
+            questionPage.classList.add('hidden');
+            celebrationPage.classList.remove('hidden');
+            
+            // Play a subtle celebration animation
+            celebrationPage.style.animation = 'none';
+            setTimeout(() => {
+                celebrationPage.style.animation = 'float 2s ease-in-out';
+            }, 10);
+        });
+        
+        // No button interaction - make it move away from cursor
+        noBtn.addEventListener('mouseover', function() {
+            // Randomly move the button to a new position
+            const container = document.querySelector('.container');
+            const containerRect = container.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+            
+            // Calculate max positions
+            const maxX = containerRect.width - btnRect.width - 20;
+            const maxY = containerRect.height - btnRect.height - 20;
+            
+            // Generate random position within container
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+            
+            // Apply new position
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
+            
+            // Change the text sometimes
+            const messages = ["Maybe...", "Are you sure?", "Think again!", "Try clicking Yes!", "I'm shy!", "Oops!"];
+            const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+            noBtn.textContent = randomMsg;
+        });
+        
+        // Also move on click for mobile devices
+        noBtn.addEventListener('click', function() {
+            // Same movement logic as mouseover for mobile
+            const container = document.querySelector('.container');
+            const containerRect = container.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+            
+            const maxX = containerRect.width - btnRect.width - 20;
+            const maxY = containerRect.height - btnRect.height - 20;
+            
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+            
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
+            
+            const messages = ["Maybe...", "Are you sure?", "Think again!", "Try clicking Yes!", "I'm shy!", "Oops!"];
+            const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+            noBtn.textContent = randomMsg;
+        });
+        
+        // Add some floating hearts animation for the celebration page
+        function createFloatingHearts() {
+            const heartsContainer = document.querySelector('.hearts-container');
+            const hearts = ['❤️', '💖', '💕', '💗', '💓', '💞', '💘', '💝'];
+            
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('span');
+                    heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                    heart.style.position = 'absolute';
+                    heart.style.fontSize = Math.random() * 20 + 20 + 'px';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.top = '100vh';
+                    heart.style.opacity = '0.7';
+                    heart.style.animation = `float ${Math.random() * 3 + 3}s linear forwards`;
+                    document.body.appendChild(heart);
+                    
+                    // Remove heart after animation completes
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 5000);
+                }, i * 200);
+            }
+        }
+        
+        // Start floating hearts when celebration page is shown
+        yesBtn.addEventListener('click', createFloatingHearts);
+    </script>
+</body>
+</html>
